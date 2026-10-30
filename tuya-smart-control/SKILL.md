@@ -11,7 +11,7 @@ metadata: { "openclaw": { "version": "1.0.0", "emoji": "🏠", "requires": { "en
 - **Official Website**: https://www.tuya.com/
 - **Source Code**: https://github.com/tuya/tuya-openclaw-skills
 - **Authentication**: Via Header `Authorization: Bearer {Api-key}`
-- **Credentials**: Read from environment variable `TUYA_API_KEY`. Base URL is auto-detected from API key prefix. See `references/api-conventions.md` for the prefix-to-region mapping table. You can override by setting `TUYA_BASE_URL`.
+- **Credentials**: Read from environment variable `TUYA_API_KEY` — obtain it at [tuyasmart.com](https://tuyasmart.com/) (China Mainland) or [tuya.ai](https://tuya.ai/) (International). Base URL is auto-detected from API key prefix. See `references/api-conventions.md` for the prefix-to-region mapping table. You can override by setting `TUYA_BASE_URL`.
 - **API Reference**: See individual files under `references/`
 - **Python SDK**: See `scripts/tuya_api.py`
 - **Device Message Client**: See `scripts/tuya_device_mq_client.py` (real-time WebSocket subscription)
@@ -25,6 +25,15 @@ export TUYA_API_KEY="your-tuya-api-key"
 # TUYA_BASE_URL is optional — auto-detected from API key prefix
 # Override only if needed: export TUYA_BASE_URL="https://openapi.tuyaus.com"
 ```
+
+Where to get an API Key:
+
+| User Type | Where to Get |
+|-----------|-------------|
+| China Mainland | [tuyasmart.com](https://tuyasmart.com/) |
+| International | [tuya.ai](https://tuya.ai/) |
+
+The API Key format is `sk-<PREFIX><rest>`, where the prefix is used to automatically identify the data center. Make sure the API Key region matches your Tuya account registration region.
 
 The same `TUYA_API_KEY` is used for both the REST API and WebSocket message subscription. The WebSocket URI is auto-detected from the API key prefix (same 7 data centers as the REST API). See `references/device-message.md` for the full mapping table.
 
